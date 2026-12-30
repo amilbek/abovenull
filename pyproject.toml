@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "abovenull"
+version = "0.1.0"
+description = "AboveNull: null-calibrated, reliability-weighted evaluation index for visual explanations"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Nurbolat Amilbek"}]
+requires-python = ">=3.11"
+# lower bounds = the versions the reference values were produced and tested with
+dependencies = [
+  "torch>=2.5.1",
+  "timm>=1.0.32",
+  "captum>=0.9.0",
+  "grad-cam>=1.5.7",
+  "zarr>=3.1.6",
+  "numpy>=2.1.2",
+  "scipy>=1.17.1",
+  "pandas>=3.1.2",
+  "pyarrow>=26.0.1",
+  "pyyaml>=6.0.2",
+  "pillow>=10.2.0",
+  "tabulate>=0.10.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=9.2.0"]
+examples = ["torchvision>=0.20.1", "matplotlib>=3.11.2"]
+
+[project.urls]
+Homepage = "https://github.com/amilbek/abovenull"
+
+[project.scripts]
+abovenull = "abovenull.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+abovenull = ["data/*.json", "data/*.yaml"]

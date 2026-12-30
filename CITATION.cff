@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "AboveNull"
+abstract: "Null-calibrated, reliability-weighted evaluation index for visual explanations of image classifiers."
+type: software
+authors:
+  - family-names: "Amilbek"
+    given-names: "Nurbolat"
+version: "0.1.0"
+license: MIT
+url: "https://github.com/amilbek/abovenull"
+repository-code: "https://github.com/amilbek/abovenull"

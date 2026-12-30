@@ -1,0 +1,79 @@
+# AboveNull default settings: the metric, null, calibration and aggregation settings.
+# Images, model and output folder are supplied by the caller
+# (Python API) or by a run config (CLI). Do not edit: changing any value changes the metric.
+
+seed: 2026
+device: cpu
+determinism:
+  warn_only: true
+
+methods: [gradcam]          # explainers to score; each runs only on supported model families
+
+explainers:
+  ig:     {n_steps: 32, internal_batch_size: 16}
+  rise:   {n_masks: 4000, grid: 7, p: 0.5, batch_size: 128}
+  legrad: {start_layer: 0}
+
+nulls:
+  random:    {draws: 10, grid: 14}
+  gaussian:  {sigma: 0.25}
+  box:       {}
+  sobel:     {}
+  randmodel: {}
+
+reference_nulls: [box]      # object-location prior: reported, never used for calibration
+
+controls:
+  shuffle: true             # block-shuffled maps of the source method (same values, no structure) -> Q ~ 0
+  sources: [gradcam, rise]  # first available per model (Mixer: RISE)
+  grid: 14
+
+robustness:
+  nr_samples: 3             # perturbations per image
+  radius: 0.03              # uniform noise in [0,1] pixel space (~0.13 in ImageNet-normalised units)
+  random_null_draws: 3
+  require_same_prediction: true    # only perturbations that keep the predicted class
+
+metrics:
+  road:
+    percentages: [10, 30, 50, 70, 90]
+    noise_std: 0.02
+    n_workers: 4            # CPU processes for the ROAD imputation (parallelism only; values are seeded per map)
+    batch_size: 128
+    max_random_draws: 5
+    patch: 1                # pixel-level (original ROAD)
+  gini: {grid: 14}
+  mprt: {grid: 14}          # noise-corrected: uses the explanation of a slightly perturbed input
+
+properties:
+  faithfulness:  [road]
+  localization:  [relevance_mass, rank_accuracy]
+  robustness:    [max_sensitivity, ros]       # stored negated: higher = better, r_max = 0
+  randomization: [mprt]
+  complexity:    [gini]
+
+null_applicability:
+  faithfulness:  [random, gaussian, sobel, randmodel]
+  localization:  [random, gaussian, sobel, randmodel]
+  # robustness is trivially satisfied by model-independent maps (Sobel, centred Gaussian) and by
+  # smooth random-model CAMs; it is therefore anchored at the re-sampled random map only.
+  robustness:    [random]
+  randomization: [random, gaussian, sobel]   # model-independent: unchanged by randomisation (r = 0)
+  complexity:    [random, gaussian, sobel, randmodel]
+
+calibration:
+  rule: max_type
+  quantile: 0.95
+  r_max: {road: 1.0, relevance_mass: 1.0, rank_accuracy: 1.0, gini: 1.0, max_sensitivity: 0.0, ros: 0.0, mprt: 1.0}
+
+aggregation:
+  index_properties: [faithfulness, localization, robustness, randomization]
+  require_all: true
+  weights: file             # frozen weights (data/weights.json)
+  weights_file: null        # null = the packaged data/weights.json
+  eps: 0.0                  # exact geometric mean: Q = 0 iff some property fails to beat the nulls
+  reference_properties: [faithfulness]
+
+batch_size: 64
+explain_batch_size: 8
+eval_batch_size: 4

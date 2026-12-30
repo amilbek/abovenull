@@ -1,0 +1,7 @@
+{
+  "coffee.png": {"class_index": 967, "class_name": "espresso", "box": [172, 18, 410, 305], "note": "cup with handle, saucer excluded"},
+  "monarch.jpg": {"class_index": 323, "class_name": "monarch, monarch butterfly", "box": [272, 222, 395, 425]},
+  "tree_frog.jpg": {"class_index": 31, "class_name": "tree frog, tree-frog", "box": [275, 160, 545, 395]},
+  "agaric.jpg": {"class_index": 992, "class_name": "agaric", "box": [272, 40, 548, 470], "note": "cap and stem"},
+  "hummingbird.jpg": {"class_index": 94, "class_name": "hummingbird", "box": [95, 120, 525, 482], "note": "including wings"}
+}

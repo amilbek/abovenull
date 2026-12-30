@@ -1,0 +1,123 @@
+{
+  "description": "Five ImageNet-1k validation images from a reference run of 1,000 validation images (ResNet-50, timm resnet50.a1_in1k) on which Grad-CAM has Q > 0 and the shuffle control has Q = 0, one image per class. Expected values are the per-image index rows of that run (computed on GPU). Boxes: ground-truth boxes of the label class, (x0, y0, x1, y1) in original image pixels.",
+  "selection": "first five image ids (sorted) among the 299 run images with robustness and randomisation scores, with Grad-CAM Q > 0, shuffle-control Q = 0 and all four Grad-CAM property scores >= 0.1",
+  "model": "resnet50",
+  "variant": "full",
+  "images": [
+    {
+      "file": "ILSVRC2012_val_00000131.JPEG",
+      "synset": "n04252077",
+      "class_index": 802,
+      "class_name": "snowmobile",
+      "boxes": [[297, 191, 489, 291], [246, 199, 302, 259]],
+      "expected": {
+        "gradcam": {
+          "Q": 0.638811692953512,
+          "faithfulness": 0.3848874253450786,
+          "localization": 0.6361150357765879,
+          "robustness": 0.7438862795802476,
+          "randomization": 0.9195092058976497
+        },
+        "control_shuffle": {
+          "Q": 0.0,
+          "faithfulness": 0.0,
+          "localization": 0.0,
+          "robustness": 0.7438862795802476,
+          "randomization": 0.9195092058976497
+        }
+      }
+    },
+    {
+      "file": "ILSVRC2012_val_00000212.JPEG",
+      "synset": "n04536866",
+      "class_index": 889,
+      "class_name": "violin, fiddle",
+      "boxes": [[137, 188, 388, 498]],
+      "expected": {
+        "gradcam": {
+          "Q": 0.4910266769451443,
+          "faithfulness": 0.538367667220472,
+          "localization": 0.5321919873953176,
+          "robustness": 0.8879515031504694,
+          "randomization": 0.26062159476890556
+        },
+        "control_shuffle": {
+          "Q": 0.0,
+          "faithfulness": 0.0,
+          "localization": 0.0,
+          "robustness": 0.8879515031504694,
+          "randomization": 0.26062159476890556
+        }
+      }
+    },
+    {
+      "file": "ILSVRC2012_val_00000525.JPEG",
+      "synset": "n04458633",
+      "class_index": 863,
+      "class_name": "totem pole",
+      "boxes": [[112, 172, 178, 478], [32, 192, 75, 433], [307, 133, 373, 450], [162, 137, 226, 443]],
+      "expected": {
+        "gradcam": {
+          "Q": 0.40140409681346867,
+          "faithfulness": 0.1379148183449642,
+          "localization": 0.4296691077334674,
+          "robustness": 0.8858424039761488,
+          "randomization": 0.5534029746423197
+        },
+        "control_shuffle": {
+          "Q": 0.0,
+          "faithfulness": 0.0,
+          "localization": 0.0,
+          "robustness": 0.8858424039761488,
+          "randomization": 0.5534029746423197
+        }
+      }
+    },
+    {
+      "file": "ILSVRC2012_val_00001014.JPEG",
+      "synset": "n02280649",
+      "class_index": 324,
+      "class_name": "cabbage butterfly",
+      "boxes": [[52, 85, 284, 307]],
+      "expected": {
+        "gradcam": {
+          "Q": 0.5124116003431373,
+          "faithfulness": 0.31623464970458187,
+          "localization": 0.5217394327550737,
+          "robustness": 0.8740058968475237,
+          "randomization": 0.5223332907566824
+        },
+        "control_shuffle": {
+          "Q": 0.0,
+          "faithfulness": 0.0,
+          "localization": 0.0,
+          "robustness": 0.8740058968475237,
+          "randomization": 0.5223332907566824
+        }
+      }
+    },
+    {
+      "file": "ILSVRC2012_val_00001348.JPEG",
+      "synset": "n04136333",
+      "class_index": 775,
+      "class_name": "sarong",
+      "boxes": [[195, 259, 319, 462]],
+      "expected": {
+        "gradcam": {
+          "Q": 0.7387412969037168,
+          "faithfulness": 0.5187949649135485,
+          "localization": 0.6952082821519235,
+          "robustness": 0.8980346672550905,
+          "randomization": 0.9409779205872747
+        },
+        "control_shuffle": {
+          "Q": 0.0,
+          "faithfulness": 0.0,
+          "localization": 0.0,
+          "robustness": 0.8980346672550905,
+          "randomization": 0.9409779205872747
+        }
+      }
+    }
+  ]
+}
